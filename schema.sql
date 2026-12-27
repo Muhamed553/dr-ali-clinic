@@ -63,3 +63,12 @@ CREATE TABLE IF NOT EXISTS callback_requests (
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'contacted')),
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS attachments (
+  key TEXT PRIMARY KEY,
+  file_name TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  data_base64 TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

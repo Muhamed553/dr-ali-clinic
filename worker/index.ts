@@ -3,7 +3,6 @@ import { cors } from 'hono/cors';
 
 export interface Env {
   DB?: D1Database;
-  UPLOADS?: R2Bucket;
   ASSETS?: Fetcher;
   ADMIN_PASSWORD?: string;
   ADMIN_TOKEN_SECRET?: string;
@@ -262,7 +261,6 @@ app.get('/api/health', async (c) => {
     ok: true,
     storage: {
       d1: d1Ready ? 'connected' : 'memory-fallback',
-      r2: c.env.UPLOADS ? 'connected' : 'local-fallback',
     },
   });
 });
@@ -368,7 +366,7 @@ app.get('/api/slots', async (c) => {
   });
 });
 
-// Optional patient lab/scan file upload to R2 (with graceful local fallback)
+// Optional patient lab/scan file upload stored in D1 (no R2 required)
 app.post('/api/upload', async (c) => {
   try {
     const formData = await c.req.formData();
@@ -378,9 +376,9 @@ app.post('/api/upload', async (c) => {
       return c.json({ error: 'يرجى اختيار ملف للرفع.' }, 400);
     }
 
-    const maxBytes = 10 * 1024 * 1024; // 10 MB
+    const maxBytes = 2 * 1024 * 1024; // 2 MB
     if (file.size > maxBytes) {
-      return c.json({ error: 'حجم الملف يتجاوز الحد المسموح به (10 ميجابايت).' }, 400);
+      return c.json({ error: 'حجم الملف يتجاوز الحد المسموح به (2 ميجابايت).' }, 400);
     }
 
     const allowedTypes = [
@@ -394,24 +392,35 @@ app.post('/api/upload', async (c) => {
     }
 
     const ext = file.name.includes('.') ? file.name.split('.').pop()?.toLowerCase() : 'bin';
-    const key = `uploads/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+    const key = `att-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
 
-    if (c.env.UPLOADS) {
-      await c.env.UPLOADS.put(key, await file.arrayBuffer(), {
-        httpMetadata: { contentType: file.type || 'application/octet-stream' },
-        customMetadata: { originalName: file.name },
-      });
-      logEvent('info', 'r2_upload_success', { key, size: file.size });
+    if (await isD1Ready(c.env.DB)) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      const dataBase64 = btoa(binary);
+
+      await c.env.DB!
+        .prepare(
+          `INSERT INTO attachments (key, file_name, content_type, size_bytes, data_base64)
+           VALUES (?, ?, ?, ?, ?)`
+        )
+        .bind(key, file.name, file.type || 'application/octet-stream', file.size, dataBase64)
+        .run();
+
+      logEvent('info', 'd1_upload_success', { key, size: file.size });
       return c.json({
         key,
         name: file.name,
         size: file.size,
-        storage: 'r2',
+        storage: 'd1',
       });
     }
 
-    // Graceful fallback when R2 bucket is not bound locally
-    logEvent('warn', 'r2_not_bound_fallback', { name: file.name, size: file.size });
+    // Graceful fallback when D1 is not bound locally
+    logEvent('warn', 'd1_not_bound_upload_fallback', { name: file.name, size: file.size });
     return c.json({
       key: `local-mock/${key}`,
       name: file.name,

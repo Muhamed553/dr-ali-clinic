@@ -24,13 +24,5 @@
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
-  ],
-  // Create your R2 bucket with: npx wrangler r2 bucket create dr-ali-clinic-uploads
-  // Optional locally: /api/upload gracefully falls back if not bound.
-  "r2_buckets": [
-    {
-      "binding": "UPLOADS",
-      "bucket_name": "dr-ali-clinic-uploads"
-    }
   ]
 }

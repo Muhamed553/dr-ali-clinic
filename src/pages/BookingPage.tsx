@@ -646,7 +646,7 @@ export function BookingPage({ clinics, initialClinicId, onBackHome }: BookingPag
                           اضغط لاختيار صورة أو ملف PDF
                         </span>
                         <span className="mt-0.5 text-xs text-slate-500">
-                          الحد الأقصى 10 ميجابايت (JPG, PNG, PDF)
+                          الحد الأقصى 2 ميجابايت (JPG, PNG, PDF)
                         </span>
                       </>
                     )}
