@@ -1,0 +1,7 @@
+# Copy this file to .dev.vars for local development.
+# In production, set these as Worker Secrets via Cloudflare Dashboard or:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put ADMIN_TOKEN_SECRET
+
+ADMIN_PASSWORD=your-strong-admin-password
+ADMIN_TOKEN_SECRET=your-random-session-secret

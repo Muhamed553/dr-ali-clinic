@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dr-ali-clinic",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // Create your D1 database with: npx wrangler d1 create dr-ali-clinic-db
+  // Then replace database_id below before deploying to production.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dr-ali-clinic-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Create your R2 bucket with: npx wrangler r2 bucket create dr-ali-clinic-uploads
+  // Optional locally: /api/upload gracefully falls back if not bound.
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "dr-ali-clinic-uploads"
+    }
+  ]
+}
