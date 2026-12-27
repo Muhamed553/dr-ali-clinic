@@ -92,56 +92,68 @@ export function HomePage({
         <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-5xl px-4 py-12 sm:py-16">
-          <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>طرابلس، ليبيا — الحجز أونلاين بدون تسجيل حساب</span>
+        <div className="relative mx-auto max-w-5xl px-4 py-10 sm:py-16">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
+                <MapPin className="h-3.5 w-3.5" />
+                <span>طرابلس، ليبيا — الحجز الإلكتروني المباشر</span>
+              </div>
+
+              <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl">
+                د. علي الشعافي
+                <span className="mt-1.5 block text-xl font-bold text-teal-300 sm:text-2xl">
+                  استشاري أمراض وجراحة المسالك البولية
+                </span>
+              </h1>
+
+              <p className="font-arabic-body mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+                رعاية طبية متخصصة وتشخيص دقيق لأمراض الكلى والمسالك البولية، تفتيت الحصى،
+                المناظير التشخيصية والعلاجية، وجراحات التدخل المحدود في عيادتي بن عاشور وعين زارة.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => onStartBooking()}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-teal-500 px-6 py-3.5 text-base font-bold text-[#092038] shadow-lg shadow-teal-950/30 transition hover:bg-teal-400 sm:w-auto"
+                >
+                  <CalendarCheck className="h-5 w-5" />
+                  <span>احجز موعدك الآن</span>
+                </button>
+
+                <a
+                  href="#clinics"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-bold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto"
+                >
+                  <MapPin className="h-5 w-5 text-teal-300" />
+                  <span>مواقع العيادات والمواعيد</span>
+                </a>
+              </div>
+
+              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/15 pt-6 text-center sm:max-w-lg sm:text-right">
+                <div>
+                  <p className="text-lg font-extrabold text-teal-300">عيادتان</p>
+                  <p className="text-xs text-slate-300">بن عاشور وعين زارة</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-teal-300">حجز فوري</p>
+                  <p className="text-xs text-slate-300">خطوات سهلة وسريعة</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-teal-300">تأكيد واتساب</p>
+                  <p className="text-xs text-slate-300">تواصل سريع ومباشر</p>
+                </div>
+              </div>
             </div>
 
-            <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl">
-              د. علي الشعافي
-              <span className="mt-1.5 block text-xl font-bold text-teal-300 sm:text-2xl">
-                استشاري أمراض وجراحة المسالك البولية
-              </span>
-            </h1>
-
-            <p className="font-arabic-body mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
-              رعاية طبية متخصصة وتشخيص دقيق لأمراض الكلى والمسالك البولية، تفتيت الحصى،
-              المناظير التشخيصية والعلاجية، وجراحات التدخل المحدود في عيادتي بن عاشور وعين زارة.
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={() => onStartBooking()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-teal-500 px-6 py-3.5 text-base font-bold text-[#092038] shadow-lg shadow-teal-950/30 transition hover:bg-teal-400 sm:w-auto"
-              >
-                <CalendarCheck className="h-5 w-5" />
-                <span>احجز موعدك الآن</span>
-              </button>
-
-              <a
-                href="#clinics"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-bold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto"
-              >
-                <MapPin className="h-5 w-5 text-teal-300" />
-                <span>مواقع العيادات والمواعيد</span>
-              </a>
-            </div>
-
-            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/15 pt-6 text-center sm:max-w-lg sm:text-right">
-              <div>
-                <p className="text-lg font-extrabold text-teal-300">عيادتان</p>
-                <p className="text-xs text-slate-300">بن عاشور وعين زارة</p>
-              </div>
-              <div>
-                <p className="text-lg font-extrabold text-teal-300">حجز فوري</p>
-                <p className="text-xs text-slate-300">بدون إنشاء حساب</p>
-              </div>
-              <div>
-                <p className="text-lg font-extrabold text-teal-300">تأكيد واتساب</p>
-                <p className="text-xs text-slate-300">تواصل سريع ومباشر</p>
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2 shadow-2xl shadow-slate-950/40 backdrop-blur">
+                <img
+                  src="/dr-ali.jpg"
+                  alt="د. علي الشعافي - استشاري أمراض وجراحة المسالك البولية"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover object-top md:aspect-[4/4.2]"
+                />
               </div>
             </div>
           </div>

@@ -264,7 +264,7 @@ export function BookingPage({ clinics, initialClinicId, onBackHome }: BookingPag
           </button>
           <div className="text-center">
             <p className="text-sm font-extrabold text-[#0F2A47]">حجز موعد جديد</p>
-            <p className="text-[11px] text-slate-500">بدون تسجيل حساب</p>
+            <p className="text-[11px] text-slate-500">د. علي الشعافي</p>
           </div>
           <div className="w-16" />
         </div>
