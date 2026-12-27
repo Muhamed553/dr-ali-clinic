@@ -108,7 +108,7 @@ export function HomePage({
 
             <p className="font-arabic-body mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
               رعاية طبية متخصصة وتشخيص دقيق لأمراض الكلى والمسالك البولية، تفتيت الحصى،
-              المناظير التشخيصية والعلاجية، وجراحات التدخل المحدود في عيادتي تاجوراء وعين زارة.
+              المناظير التشخيصية والعلاجية، وجراحات التدخل المحدود في عيادتي بن عاشور وعين زارة.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -133,7 +133,7 @@ export function HomePage({
             <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/15 pt-6 text-center sm:max-w-lg sm:text-right">
               <div>
                 <p className="text-lg font-extrabold text-teal-300">عيادتان</p>
-                <p className="text-xs text-slate-300">تاجوراء وعين زارة</p>
+                <p className="text-xs text-slate-300">بن عاشور وعين زارة</p>
               </div>
               <div>
                 <p className="text-lg font-extrabold text-teal-300">حجز فوري</p>

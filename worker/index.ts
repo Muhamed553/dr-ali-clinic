@@ -59,11 +59,11 @@ export interface CallbackRecord {
 const DEFAULT_CLINICS: ClinicRecord[] = [
   {
     id: 'alriyada',
-    name: 'مركز الريادة التخصصي',
-    area: 'تاجوراء',
-    address: 'تاجوراء - بئر الأسطى ميلاد، طرابلس',
+    name: 'مصحة المختار',
+    area: 'بن عاشور',
+    address: 'بن عاشور - شارع المعدات الطبية، طرابلس',
     maps_url:
-      'https://maps.google.com/?q=مركز+الريادة+التخصصي+تاجوراء+بئر+الأسطى+ميلاد+طرابلس',
+      'https://maps.google.com/?q=مصحة+المختار+بن+عاشور+شارع+المعدات+الطبية+طرابلس',
     phone: '0912345678',
     hours_summary: 'السبت، الإثنين، الأربعاء | 4:00 مساءً - 8:00 مساءً',
     working_days: '[6,1,3]',
