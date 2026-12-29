@@ -270,35 +270,43 @@ export function BookingPage({ clinics, initialClinicId, onBackHome }: BookingPag
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 pt-6">
-        {/* Stepper */}
-        <div className="mb-6 grid grid-cols-4 gap-2">
-          {STEPS.map((s) => {
-            const active = step === s.num;
-            const done = step > s.num;
-            return (
-              <div key={s.num} className="flex flex-col items-center text-center">
-                <div
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold transition ${
-                    active
-                      ? 'bg-[#0F2A47] text-white ring-4 ring-teal-100'
-                      : done
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-slate-200 text-slate-500'
-                  }`}
-                >
-                  {done ? <CheckCircle2 className="h-4 w-4" /> : s.num}
+      <main className="mx-auto max-w-2xl px-4 pt-6 sm:pt-8">
+        {/* Stepper with Progress Bar */}
+        <div className="relative mb-7">
+          <div className="absolute top-4 right-8 left-8 h-0.5 bg-slate-200" aria-hidden="true">
+            <div
+              className="h-full bg-teal-600 transition-all duration-300"
+              style={{ width: `${((step - 1) / (STEPS.length - 1)) * 100}%` }}
+            />
+          </div>
+          <div className="relative grid grid-cols-4 gap-2">
+            {STEPS.map((s) => {
+              const active = step === s.num;
+              const done = step > s.num;
+              return (
+                <div key={s.num} className="flex flex-col items-center text-center">
+                  <div
+                    className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold transition ${
+                      active
+                        ? 'bg-[#0B2340] text-white shadow-sm ring-4 ring-teal-100'
+                        : done
+                        ? 'bg-teal-600 text-white'
+                        : 'border border-slate-200 bg-white text-slate-400'
+                    }`}
+                  >
+                    {done ? <CheckCircle2 className="h-4 w-4" /> : s.num}
+                  </div>
+                  <span
+                    className={`mt-2 text-[11px] font-bold sm:text-xs ${
+                      active ? 'text-[#0B2340]' : done ? 'text-teal-700' : 'text-slate-400'
+                    }`}
+                  >
+                    {s.label}
+                  </span>
                 </div>
-                <span
-                  className={`mt-1.5 text-[11px] font-bold sm:text-xs ${
-                    active ? 'text-[#0F2A47]' : done ? 'text-teal-700' : 'text-slate-400'
-                  }`}
-                >
-                  {s.label}
-                </span>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Step 1: Clinic */}
